@@ -38,3 +38,8 @@ jobs:
           RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked --offline
       - name: Validate the bundled component catalog
         run: cargo run --locked --offline --bin pasim-component-check -- examples/component.example.json examples/voltage-source.component.json examples/temperature-probe.component.json
+      - name: Build and verify release mode
+        shell: bash
+        run: |
+          cargo build --release --locked --offline
+          cargo test --release --locked --offline
