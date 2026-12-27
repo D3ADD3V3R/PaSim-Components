@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "example.voltage_source",
+  "version": "0.1.0",
+  "metadata": {
+    "name": "Illustrative voltage source",
+    "description": "Example output-port metadata and a signed nominal voltage parameter; not an executable model.",
+    "author": "PaSim contributors",
+    "origin": "original",
+    "license": "Apache-2.0",
+    "validation": "illustrative-only"
+  },
+  "ports": [
+    { "id": "voltage", "direction": "output", "quantity": "voltage", "unit": "V" }
+  ],
+  "parameters": [
+    { "id": "nominal", "unit": "mV", "minimum": "-5000", "default": "3300", "maximum": "5000" }
+  ],
+  "assets": []
+}

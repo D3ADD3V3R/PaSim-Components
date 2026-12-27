@@ -1,0 +1,19 @@
+[package]
+name = "pasim-components"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+license = "Apache-2.0"
+description = "Data-only PaSim component manifest schema and offline catalog validator"
+
+[[bin]]
+name = "pasim-component-check"
+path = "src/main.rs"
+
+[dependencies]
+jsonschema = { version = "=0.67.0", default-features = false }
+serde_json = "=1.0.157"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

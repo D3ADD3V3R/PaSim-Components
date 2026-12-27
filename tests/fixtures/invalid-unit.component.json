@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "test.invalid_unit",
+  "version": "0.1.0",
+  "metadata": {
+    "name": "Invalid unit fixture",
+    "description": "Original negative test: an absolute temperature port cannot be measured in amperes.",
+    "author": "PaSim contributors",
+    "origin": "original",
+    "license": "Apache-2.0",
+    "validation": "illustrative-only"
+  },
+  "ports": [
+    { "id": "bad_port", "direction": "input", "quantity": "temperature", "unit": "A" }
+  ],
+  "parameters": [],
+  "assets": []
+}

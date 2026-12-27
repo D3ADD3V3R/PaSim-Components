@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pasim:component-manifest:v1",
+  "title": "PaSim component manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "metadata", "ports", "parameters", "assets"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "maxLength": 96,
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "ports": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/port" }
+    },
+    "parameters": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/parameter" }
+    },
+    "assets": {
+      "description": "V1 contains data-only illustrations and does not permit external assets.",
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "localId": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "signedDecimal": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "author", "origin", "license", "validation"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "origin": { "const": "original" },
+        "license": { "const": "Apache-2.0" },
+        "validation": { "const": "illustrative-only" }
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "direction", "quantity", "unit"],
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "direction": { "enum": ["input", "output"] },
+        "quantity": { "enum": ["voltage", "current", "temperature"] },
+        "unit": { "enum": ["V", "A", "K"] }
+      },
+      "oneOf": [
+        { "properties": { "quantity": { "const": "voltage" }, "unit": { "const": "V" } } },
+        { "properties": { "quantity": { "const": "current" }, "unit": { "const": "A" } } },
+        { "properties": { "quantity": { "const": "temperature" }, "unit": { "const": "K" } } }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "unit", "minimum", "default", "maximum"],
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "unit": { "enum": ["mOhm", "pF", "mK", "mV"] },
+        "minimum": { "$ref": "#/$defs/signedDecimal" },
+        "default": { "$ref": "#/$defs/signedDecimal" },
+        "maximum": { "$ref": "#/$defs/signedDecimal" }
+      }
+    }
+  }
+}

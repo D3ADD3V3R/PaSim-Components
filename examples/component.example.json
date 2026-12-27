@@ -1,1 +1,21 @@
-{"schema_version":1,"id":"example.resistor","version":"0.1.0","license":"Apache-2.0","validation":"illustrative-only","pins":["1","2"],"parameters":{"resistance_ohm":1000}}
+{
+  "schema_version": 1,
+  "id": "example.resistor",
+  "version": "0.1.0",
+  "metadata": {
+    "name": "Illustrative resistor",
+    "description": "Signal interface and resistance bounds only; no equations or solver model are supplied.",
+    "author": "PaSim contributors",
+    "origin": "original",
+    "license": "Apache-2.0",
+    "validation": "illustrative-only"
+  },
+  "ports": [
+    { "id": "voltage_drop", "direction": "input", "quantity": "voltage", "unit": "V" },
+    { "id": "current", "direction": "output", "quantity": "current", "unit": "A" }
+  ],
+  "parameters": [
+    { "id": "resistance", "unit": "mOhm", "minimum": "1", "default": "1000000", "maximum": "1000000000" }
+  ],
+  "assets": []
+}

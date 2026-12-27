@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "example.temperature_probe",
+  "version": "0.1.0",
+  "metadata": {
+    "name": "Illustrative temperature probe",
+    "description": "Absolute temperature signal metadata and a reference setpoint only; no sensor behavior is supplied.",
+    "author": "PaSim contributors",
+    "origin": "original",
+    "license": "Apache-2.0",
+    "validation": "illustrative-only"
+  },
+  "ports": [
+    { "id": "measured_temperature", "direction": "input", "quantity": "temperature", "unit": "K" }
+  ],
+  "parameters": [
+    { "id": "reference", "unit": "mK", "minimum": "0", "default": "293150", "maximum": "1000000" }
+  ],
+  "assets": []
+}
